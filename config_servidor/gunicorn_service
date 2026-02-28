@@ -1,0 +1,16 @@
+[Unit]
+Description=gunicorn daemon para isp13
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/projects/isp13
+ExecStart=/var/www/projects/isp13/venv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          --bind unix:/var/www/projects/isp13/gunicorn.sock \
+          isp13.wsgi:application
+
+[Install]
+WantedBy=multi-user.target

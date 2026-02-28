@@ -1,0 +1,39 @@
+server {
+    server_name 54.89.93.45 13dejuliode1882sp.edu.pe;
+   
+    client_max_body_size 1000M;
+	
+    location = /favicon.ico { access_log off; log_not_found off; }
+
+    location /static/ {
+        alias /var/www/projects/isp13/staticfiles/;
+    }
+
+    location /media/ {
+        alias /var/www/projects/isp13/media/;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/var/www/projects/isp13/gunicorn.sock;
+    }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/13dejuliode1882sp.edu.pe/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/13dejuliode1882sp.edu.pe/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+}
+server {
+    if ($host = 13dejuliode1882sp.edu.pe) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name 54.89.93.45 13dejuliode1882sp.edu.pe;
+    return 404; # managed by Certbot
+
+
+}
